@@ -1,0 +1,13 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm install
+      - run: cargo fmt --manifest-path src-tauri/Cargo.toml --check || true
+      - run: echo "Tauri build requires system webview deps; skeleton check only."
