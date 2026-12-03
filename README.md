@@ -13,7 +13,7 @@
 # Rust + cargo (https://rustup.rs)
 cargo install tauri-cli@^2       # `cargo tauri`
 # socialdl on PATH:
-pipx install socialdl  &&  pipx inject socialdl yt-dlp gallery-dl
+pipx install git+https://github.com/ReffkiAndreaPratama/socialdl  &&  pipx inject socialdl yt-dlp gallery-dl
 pip install yt-dlp gallery-dl
 # ffmpeg REQUIRED: apt install ffmpeg | brew install ffmpeg | winget install Gyan.FFmpeg
 socialdl --doctor
