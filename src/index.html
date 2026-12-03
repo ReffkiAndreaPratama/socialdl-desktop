@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>socialdl</title></head>
+<body>
+  <h1>socialdl desktop</h1>
+  <p>Paste a URL. Only content you own / have permission for.</p>
+  <input id="url" placeholder="https://..." style="width:80%">
+  <button onclick="doDownload()">Download</button>
+  <button onclick="doDoctor()">Doctor</button>
+  <pre id="out"></pre>
+  <script>
+    const invoke = (window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke) || (async()=>{});
+    const out = (s) => document.getElementById('out').textContent = s;
+    async function doDownload() {
+      out('Downloading...');
+      try {
+        const res = await invoke('download', {
+          url: document.getElementById('url').value,
+          outputDir: 'downloads',
+          audioOnly: false,
+          photosOnly: false,
+          noPlaylist: true,
+          cookies: null,
+          cookiesFromBrowser: null,
+        });
+        out(res);
+      } catch (e) { out('Error: ' + e); }
+    }
+    async function doDoctor() {
+      try { out(await invoke('doctor')); } catch (e) { out('Error: ' + e); }
+    }
+  </script>
+</body>
+</html>

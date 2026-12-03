@@ -1,0 +1,23 @@
+{
+  "productName": "socialdl-desktop",
+  "version": "0.1.0",
+  "identifier": "com.example.socialdl-desktop",
+  "build": {
+    "frontendDist": "../src",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "",
+    "beforeBuildCommand": ""
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "socialdl",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  }
+}
